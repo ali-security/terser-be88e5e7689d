@@ -6,6 +6,13 @@ cache:
   directories:
     - node_modules
 
+script:
+  - npm test
+  - echo "SKIPPED test/mocha/arrow.js 'Should not accept spread tokens on non-last parameters or without arguments parentheses' - it.skip upstream"
+  - echo "SKIPPED test/mocha/minify.js 'Should avoid mangled names in cache' - it.skip upstream"
+  - echo "SKIPPED test/mocha/minify.js 'Shouldn't mangle quoted properties' - it.skip upstream"
+  - echo "SKIPPED test/mocha/minify.js 'Should not mangle quoted property within dead code' - it.skip upstream"
+
 jobs:
   include:
     - name: Functional tests
